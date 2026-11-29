@@ -14,7 +14,7 @@ const projectsObject = [
         brief: 'Temp file storing',
         description: 'A website that temporarily stores files that get deleted at a certain (chosen) time or date.',
         image: '/assets/imgs/tempfile.png',
-        link: 'https://tempfile.site/',
+        link: 'https://tempfiles.co/',
         cta: 'Website',
         imageAlt: 'TempFile screenshot',
     },
@@ -80,23 +80,52 @@ addEventListener('DOMContentLoaded', () => {
     setTimeout(() => document.body.classList.remove('notLoaded'), 350);
     document.querySelector('noscript')?.remove();
 
+    const body = document.body;
     const header = document.querySelector('header');
-    const projects = header?.querySelector('.menuLink.projects');
-    const toggleProjects = () => {
-        document.body.classList.toggle('expand-menu');
-        document.body.classList.toggle('projects');
+    const panels = ['projects', 'contact'];
+    const contactLink = header?.querySelector('.menuLink.contact a');
+
+    // Opens a header panel (projects or contact). Closes the menu if that panel is already open.
+    const togglePanel = name => {
+        const open = !(body.classList.contains('expand-menu') && body.classList.contains(name));
+        const contactOpen = open && name === 'contact';
+
+        body.classList.remove(...panels);
+        body.classList.toggle('expand-menu', open);
+        if (open)
+            body.classList.add(name);
+
+        contactLink?.setAttribute('aria-expanded', String(contactOpen));
+
+        // Keep #contact in the address bar while the card is open, so the link can be shared.
+        if (contactOpen !== (location.hash === '#contact'))
+            history.replaceState(null, '', location.pathname + location.search + (contactOpen ? '#contact' : ''));
+    };
+    const closeMenu = () => {
+        const openPanel = panels.find(name => body.classList.contains(name));
+        if (body.classList.contains('expand-menu') && openPanel)
+            togglePanel(openPanel);
     };
 
-    projects?.addEventListener('click', event => {
-        event.preventDefault();
-        toggleProjects();
-    });
+    for (const name of panels)
+        header?.querySelector(`.menuLink.${name}`)?.addEventListener('click', e => {
+            e.preventDefault();
+            togglePanel(name);
+        });
 
-    document.querySelector('.hbm')?.addEventListener('click', () => document.body.classList.toggle('menu'));
-    document.body.addEventListener('click', e => {
-        if (!(e.target.closest('header') || e.target.closest('.btn.aboutProjs') || e.target.closest('.outside')) && document.body.classList.contains('expand-menu'))
-            toggleProjects();
+    document.querySelector('.hbm')?.addEventListener('click', () => body.classList.toggle('menu'));
+    body.addEventListener('click', e => {
+        if (!e.target.closest('header, .btn.aboutProjs, .outside'))
+            closeMenu();
     });
+    addEventListener('keydown', e => e.key === 'Escape' && closeMenu());
+
+    const openContactFromHash = () => {
+        if (location.hash === '#contact' && !body.classList.contains('contact'))
+            togglePanel('contact');
+    };
+    openContactFromHash();
+    addEventListener('hashchange', openContactFromHash);
 
     renderMenuProjects();
 

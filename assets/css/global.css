@@ -34,7 +34,6 @@
     --border-bottom-header: 1px solid transparent;
     --background-body: #15141a;
     --background-btns: #37363d;
-    --background-contact-line: #5b5a5ea3;
     color: var(--color);
 }
 
@@ -48,7 +47,6 @@ body.dark {
     --background-menu-project-box: #212328;
     --background-body: #1c1d22;
     --background-btns: #34363e;
-    --background-contact-line: #46474a;
 }
 
 body.light {
@@ -63,7 +61,6 @@ body.light {
     --background-menu-project-box: #ebedef;
     --background-body: #eee;
     --background-btns: #e6e6e6;
-    --background-contact-line: #5e52522e;
 }
 
 ::-moz-selection {
@@ -282,6 +279,48 @@ header .menuCont, main, .autoplace, section .cards, .menuStuff {
     width: 14px;
 }
 
+/* Contact section, opened in the header by the Contact link */
+body:not(.expand-menu.contact) .menuStuff .contact-section,
+body.contact .menuStuff .projects {
+    display: none;
+}
+
+/* Left-aligned with the logo, instead of centred like the project tiles */
+body.contact .menuStuff {
+    display: block;
+    padding-left: 12%;
+    padding-right: 12%;
+}
+
+@keyframes contactSectionAn {
+    from {
+        opacity: 0;
+        transform: translateY(-12px);
+    }
+}
+
+.menuStuff .contact-section {
+    animation: contactSectionAn .4s ease;
+    white-space: normal;
+}
+
+.contact-section .contact-title {
+    font-family: var(--secFont);
+    font-weight: 700;
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.contact-section .contact-text {
+    opacity: .8;
+}
+
+/* One tap selects the whole address, which makes copying easier on phones */
+.contact-section .contact-address {
+    user-select: all;
+    -webkit-user-select: all;
+}
+
 .lnk-hoverable:hover .lnk::after,
 .lnk:hover::after {
     border: 1px solid var(--link-hover-bottom-color);
@@ -326,7 +365,8 @@ header .menuCont, main, .autoplace, section .cards, .menuStuff {
     top: -50px;
 }
 
-body.expand-menu.projects .menuLinks .menuLink.projects::after {
+body.expand-menu.projects .menuLinks .menuLink.projects::after,
+body.expand-menu.contact .menuLinks .menuLink.contact::after {
     transform: translateY(50px) rotate(180deg);
 }
 
@@ -424,6 +464,12 @@ header nav li {
     header .menuCont {
         padding: 0 20px;
     }
+
+    /* Keeps the contact section lined up with the logo on smaller screens */
+    body.contact .menuStuff {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
 }
 
 
@@ -479,9 +525,5 @@ body.menu .menuLink {
 
     body.menu .menuLink.about {
         display: none;
-    }
-
-    label[data-after]::after {
-        content: none;
     }
 }

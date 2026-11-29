@@ -5,7 +5,6 @@ body {
     --background-card: #29282e;
     --background-card-head: #26252b;
     --background-descLink: #1f1e24;
-    --background-contact-line: #5b5a5ea3;
     --background-body: #15141a;
     --page-info-bg: rgb(37 36 43 / 88%);
     --page-info-border: rgb(114 124 172 / 24%);
@@ -649,14 +648,6 @@ body.light .card img {
         display: none;
     }
 
-    label[data-after]::after {
-        content: none;
-    }
-
-    form .field:not(.long) {
-        width: calc((100% - 20px)/2);
-    }
-
     .cards {
         grid-template-columns: none;
     }
@@ -664,36 +655,4 @@ body.light .card img {
     .cards .card {
         min-width: auto;
     }
-}
-
-body.light form .submit button * {
-    color: white;
-}
-
-body.light form .submit button {
-    background: #D9AEAE82;
-    background: #0d0202d4;
-}
-
-body.light form .submit button:hover {
-    background: #ff0b0b47;
-    background: #1d0505d4;
-}
-
-body.dark form .submit button {
-    background: #34363e;
-}
-
-form .submit button:hover {
-    filter: contrast(1.1);
-    box-shadow: 0 10px 10px 0 #1f1d2275;
-}
-
-body.light form .submit button:hover {
-    filter: contrast(.8);
-    box-shadow: 0 10px 10px 0 #1f1d2217;
-}
-
-body.dark form .submit button:hover {
-    filter: contrast(.95);
 }
