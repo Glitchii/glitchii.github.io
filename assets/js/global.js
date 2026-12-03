@@ -32,7 +32,7 @@ const projectsObject = [
         brief: 'Discord Embed Builder',
         description: 'Shows how a discord embed would look like from JSON input. The JSON data can then be used for my bot or any other that has embed command and uses the JSON format',
         image: 'https://raw.githubusercontent.com/Glitchii/embedbuilder/master/assets/media/gui.png',
-        link: 'https://glitchii.github.io/embedbuilder/',
+        link: 'https://github.com/Glitchii/embedbuilder',
         cta: 'Try it out',
         cardClass: 'embCard',
         imageAlt: 'EmbedBuilder screenshot',
