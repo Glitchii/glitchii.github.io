@@ -1,15 +1,6 @@
 // Shared header, project-menu, and theme behavior for every page.
 const projectsObject = [
     {
-        name: 'Troy',
-        brief: 'Discord bot',
-        description: 'A new discord bot built for fun, music, moderation, and games.\nIt has a customisable prefix, allows custom commands, custom welcome and goodbye message etc.',
-        image: '/assets/imgs/Troy.png',
-        link: 'https://troybot.xyz/',
-        cta: 'Try it out',
-        imageAlt: 'Troy bot screenshot',
-    },
-    {
         name: 'TempFile',
         brief: 'Temp file storing',
         description: 'A website that temporarily stores files that get deleted at a certain (chosen) time or date.',
@@ -17,15 +8,6 @@ const projectsObject = [
         link: 'https://tempfiles.co/',
         cta: 'Website',
         imageAlt: 'TempFile screenshot',
-    },
-    {
-        name: 'Rickroll-terminal',
-        brief: 'Commandline tools',
-        description: 'A small bash script that turns your terminal name and host into a Rickroll after each command.',
-        image: '/assets/imgs/bash.svg',
-        link: 'https://github.com/Glitchii/rickroll-terminal',
-        cta: 'View source',
-        imageAlt: 'Bash logo',
     },
     {
         name: 'EmbedBuilder',
@@ -39,6 +21,15 @@ const projectsObject = [
         unequal: true,
     },
     {
+        name: 'Rickroll-terminal',
+        brief: 'Commandline tools',
+        description: 'A small bash script that turns your terminal name and host into a Rickroll after each command.',
+        image: '/assets/imgs/bash.svg',
+        link: 'https://github.com/Glitchii/rickroll-terminal',
+        cta: 'View source',
+        imageAlt: 'Bash logo',
+    },
+    {
         name: 'Cli tools',
         brief: 'Commandline tools',
         description: 'Small cli tools I made because I find myself to need them quite a lot.',
@@ -46,6 +37,15 @@ const projectsObject = [
         link: 'https://github.com/Glitchii/command-line-tools',
         cta: 'View source',
         imageAlt: 'Bash logo',
+    },
+    {
+        name: 'Troy',
+        brief: 'Discord bot',
+        description: 'A Discord bot built for fun, music, moderation, and games, with a customisable prefix, custom commands, custom welcome and goodbye messages etc. No longer maintained, now open source.',
+        image: '/assets/imgs/Troy.png',
+        link: 'https://github.com/Glitchii/Troy',
+        cta: 'View source',
+        imageAlt: 'Troy bot screenshot',
     },
 
 ];
